@@ -16,9 +16,9 @@ make build-contract
 
 ## Remotes
 
-| Remote | URL |
-| --- | --- |
+| Remote | URL                                           |
+| ------ | --------------------------------------------- |
 | origin | `git@github.com:Interchouette-ITC/cep-95.git` |
-| dev | `git@github.com:gRoussac/cep-95.git` |
+| dev    | `git@github.com:gRoussac/cep-95.git`          |
 
 Tip branch for client CI: `ceps-client-test`.
