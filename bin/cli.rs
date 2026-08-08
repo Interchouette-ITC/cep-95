@@ -1,40 +1,40 @@
-//! This example demonstrates how to use the `odra-cli` tool to deploy and interact with a smart contract.
+//! Odra CLI for deploying and exercising the tip `OwnedCep95` contract.
 
-use cep_95::token::{MyToken, MyTokenInitArgs};
+use cep_95::token::{OwnedCep95, OwnedCep95InitArgs};
+use odra::casper_types::U256;
+use odra::host::HostEnv;
 use odra::prelude::Address;
 use odra::schema::casper_contract_schema::NamedCLType;
-use odra::{casper_types::U256, host::HostEnv};
 use odra_cli::{
     deploy::DeployScript,
     scenario::{Args, Error, Scenario, ScenarioMetadata},
-    CommandArg, ContractProvider, DeployedContractsContainer, DeployerExt,
-    OdraCli,
+    CommandArg, ContractProvider, DeployedContractsContainer, DeployerExt, OdraCli,
 };
 
-/// Deploys the `MyToken` and adds it to the container.
-pub struct MyTokenDeployScript;
+/// Deploys `OwnedCep95` and registers it in the container.
+pub struct OwnedCep95DeployScript;
 
-impl DeployScript for MyTokenDeployScript {
+impl DeployScript for OwnedCep95DeployScript {
     fn deploy(
         &self,
         env: &HostEnv,
         container: &mut DeployedContractsContainer,
     ) -> Result<(), odra_cli::deploy::Error> {
-        let _contract = MyToken::load_or_deploy(
-            &env,
-            MyTokenInitArgs {
+        let _contract = OwnedCep95::load_or_deploy(
+            env,
+            OwnedCep95InitArgs {
                 name: "MYToken".to_string(),
                 symbol: "MT".to_string(),
             },
             container,
-            450_000_000_000, // Adjust gas limit as needed
+            450_000_000_000,
         )?;
 
         Ok(())
     }
 }
 
-/// Scenario that flips the state of the deployed `MyToken` contract a specified number of times.
+/// Mints then burns a token for a given recipient.
 pub struct MintAndBurn;
 
 impl Scenario for MintAndBurn {
@@ -51,7 +51,7 @@ impl Scenario for MintAndBurn {
         container: &DeployedContractsContainer,
         args: Args,
     ) -> Result<(), Error> {
-        let mut contract = container.contract_ref::<MyToken>(env)?;
+        let mut contract = container.contract_ref::<OwnedCep95>(env)?;
         let to = args.get_single::<Address>("to")?;
         let token_id = args.get_single::<U256>("token_id")?;
 
@@ -75,12 +75,12 @@ impl ScenarioMetadata for MintAndBurn {
         "This scenario mints a token to a specified address and then burns it.";
 }
 
-/// Main function to run the CLI tool.
+/// Entrypoint for the Odra CLI binary.
 pub fn main() {
     OdraCli::new()
-        .about("CLI tool for cep_95 smart contract")
-        .deploy(MyTokenDeployScript)
-        .contract::<MyToken>()
+        .about("CLI tool for cep_95 OwnedCep95 tip")
+        .deploy(OwnedCep95DeployScript)
+        .contract::<OwnedCep95>()
         .scenario(MintAndBurn)
         .build()
         .run();
