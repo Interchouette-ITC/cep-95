@@ -1,6 +1,6 @@
-# CEP-95 (Odra) tip helpers. Unset Cursor sandbox cargo/target env.
-CARGO ?= env -u CARGO_TARGET_DIR -u PLAYWRIGHT_BROWSERS_PATH cargo
-CARGO_ODRA ?= env -u CARGO_TARGET_DIR -u PLAYWRIGHT_BROWSERS_PATH cargo odra
+# CEP-95 (Odra) tip helpers.
+CARGO ?= cargo
+CARGO_ODRA ?= cargo odra
 CONTRACT ?= OwnedCep95
 WASM_STAGE := tests/wasm
 
